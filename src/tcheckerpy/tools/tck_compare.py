@@ -41,11 +41,12 @@ def compare(first_sys_decl: str, second_sys_decl: str, relationship: Relationshi
             "ctypes.c_char_p",  # starting_state_attributes_first
             "ctypes.c_char_p",  # starting_state_attributes_second
             "ctypes.c_char_p",  # inter_constraint
-            "ctypes.c_bool"     # generate_witness
+            "ctypes.c_bool",     # generate_witness
+            "ctypes.c_bool"     # all_reachable_states 
         ],
         has_result=True,
         args=[temp_file_path_first_sysdecl, temp_file_path_second_sysdecl, relationship.value, 
-              block_size, table_size, None, None, None, generate_witness]
+              block_size, table_size, None, None, None, generate_witness, False]
     )
 
     return "RELATIONSHIP_FULFILLED true" in stats, stats, witness
